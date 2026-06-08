@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS smart_farming;
+
+USE smart_farming;
+
+CREATE TABLE IF NOT EXISTS sensor_data (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    waktu TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    nilai_adc INT,
+    kelembapan FLOAT,
+    pompa TINYINT (1),
+    device VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS log_pompa (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    waktu TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(10),
+    alasan VARCHAR(100)
+);
